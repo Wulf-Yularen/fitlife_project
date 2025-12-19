@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика – FitLife</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>FitLife</h1>
+    <p class="small-muted">Аналитика и автоматические выводы</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Графики</h3>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            {% if rating_chart %}
+                <div>
+                    <h4>Распределение оценок (быстрые 1–5)</h4>
+                    <img src="/{{ rating_chart }}" alt="Оценки 1-5" style="max-width: 100%;">
+                </div>
+            {% endif %}
+
+            {% if sentiment_chart %}
+                <div>
+                    <h4>Тональность отзывов</h4>
+                    <img src="/{{ sentiment_chart }}" alt="Тональность" style="max-width: 100%;">
+                </div>
+            {% endif %}
+
+            {% if survey_app_chart %}
+                <div>
+                    <h4>Распределение оценок приложения (опрос 1–10)</h4>
+                    <img src="/{{ survey_app_chart }}" alt="Оценки 1-10" style="max-width: 100%;">
+                </div>
+            {% endif %}
+
+            {% if interface_chart %}
+                <div>
+                    <h4>Оценка интерфейса (1–5)</h4>
+                    <img src="/{{ interface_chart }}" alt="Интерфейс 1-5" style="max-width: 100%;">
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 18px;">
+        <h3>Автоматические выводы</h3>
+        <div class="conclusions">
+            {% if conclusions %}
+                <ol>
+                {% for c in conclusions %}
+                    <li>{{ c }}</li>
+                {% endfor %}
+                </ol>
+            {% else %}
+                <p>Недостаточно данных для формирования выводов.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

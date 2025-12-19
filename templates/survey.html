@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Опрос – FitLife</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>FitLife</h1>
+    <p class="small-muted">Опрос пользователей</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>Анкета пользователя</h3>
+
+        <form method="post">
+            <label>Общая оценка приложения (1–10):</label>
+            <div class="range-row">
+                <input type="range" name="app_score" id="appScore" min="1" max="10" value="8" oninput="appScoreLabel.innerText = this.value">
+                <div><strong id="appScoreLabel">8</strong>/10</div>
+            </div>
+
+            <label>Оценка интерфейса (1–5):</label>
+            <input type="number" name="interface_score" min="1" max="5" value="4" required>
+
+            <label>Возникали ли технические проблемы?</label>
+            <select name="had_issues">
+                <option value="нет">Нет</option>
+                <option value="да">Да</option>
+            </select>
+
+            <label>Какая функция используется чаще всего?</label>
+            <!-- список видимых опций (radio) -->
+            <div>
+                <label><input type="radio" name="most_used_feature" value="Тренировки" checked> Тренировки</label><br>
+                <label><input type="radio" name="most_used_feature" value="Статистика"> Статистика</label><br>
+                <label><input type="radio" name="most_used_feature" value="Уведомления"> Уведомления</label><br>
+                <label><input type="radio" name="most_used_feature" value="Рекомендации"> Рекомендации</label><br>
+                <label><input type="radio" name="most_used_feature" value="Планировщик"> Планировщик</label><br>
+            </div>
+
+            <label>Что стоит улучшить? (можно выбрать несколько)</label>
+            <div>
+                <label><input type="checkbox" name="improvement_area" value="Скорость работы"> Скорость работы</label><br>
+                <label><input type="checkbox" name="improvement_area" value="Стабильность"> Стабильность</label><br>
+                <label><input type="checkbox" name="improvement_area" value="Дизайн"> Дизайн</label><br>
+                <label><input type="checkbox" name="improvement_area" value="Функциональность"> Функциональность</label><br>
+                <label><input type="checkbox" name="improvement_area" value="Интеграции"> Интеграции</label><br>
+            </div>
+
+            <label>Дополнительный комментарий:</label>
+            <textarea name="extra_comment" rows="4"></textarea>
+
+            <button class="btn" type="submit">Отправить опрос</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

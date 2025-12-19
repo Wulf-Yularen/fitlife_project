@@ -1,0 +1,124 @@
+body {
+    font-family: Inter, Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(90deg,#2c7be5,#2a6bd8);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(20,30,50,0.06);
+}
+
+.card.center {
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background-color: #2c7be5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #1b5ec2;
+}
+
+/* Формы */
+label {
+    font-weight: 600;
+    display:block;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+input[type="number"],
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdfe6;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* крупная кнопка отправки внутри форм */
+form .btn {
+    width: auto;
+}
+
+/* звёздный рейтинг */
+.star-rating {
+    display: inline-flex;
+    gap: 6px;
+    font-size: 26px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.star {
+    color: #cfcfcf;
+    transition: color .14s ease;
+}
+
+.star.filled {
+    color: #ffbf00;
+}
+
+/* слайдер для 1-10 */
+.range-row {
+    display:flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.range-row input[type="range"] {
+    flex: 1;
+}
+
+/* стили для статистики / выводов */
+.conclusions {
+    background: linear-gradient(180deg,#ffffff,#fbfdff);
+    border-left: 4px solid #2c7be5;
+    padding: 14px;
+    border-radius: 6px;
+}
+
+.conclusions h4 {
+    margin-top: 0;
+}
+
+.small-muted {
+    color: #fff;
+    font-size: 13px;
+}

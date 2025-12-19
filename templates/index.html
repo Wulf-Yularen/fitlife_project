@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife – отзывы и аналитика</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>FitLife</h1>
+    <p>Анализ пользовательских отзывов и опросов</p>
+    <nav style="position:absolute; right:20px; top:18px;">
+    {% if session.username %}
+        <span style="color:#fff; margin-right:10px;">{{ session.username }}</span>
+        <a href="{{ url_for('logout') }}" class="btn">Выйти</a>
+    {% else %}
+        <a href="{{ url_for('login') }}" class="btn">Вход</a>
+    {% endif %}
+    </nav>
+
+</header>
+
+<div class="container">
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Быстрый отзыв</h3>
+            <p>
+                Оцените приложение FitLife по пятизвёздочной шкале и оставьте
+                краткий текстовый комментарий.
+            </p>
+            <a href="/review" class="btn">Оставить отзыв</a>
+        </div>
+
+        <div class="card">
+            <h3>Опрос пользователя</h3>
+            <p>
+                Пройдите небольшой опрос и оцените приложение по шкале от 1 до 10,
+                а также оставьте развёрнутый комментарий.
+            </p>
+            <a href="/survey" class="btn">Пройти опрос</a>
+        </div>
+
+    </div>
+
+    <div class="cards" style="margin-top: 30px;">
+        <div class="card center">
+            <h3>Статистика и аналитика</h3>
+            <p>
+                Просмотр графиков, автоматических выводов и анализа
+                пользовательских отзывов.
+            </p>
+            <a href="/stats" class="btn">Посмотреть статистику</a>
+        </div>
+    </div>
+
+
+</div>
+
+</body>
+</html>

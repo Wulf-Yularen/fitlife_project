@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Вход — FitLife</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>FitLife</h1>
+</header>
+
+<div class="container">
+  <div class="card" style="max-width: 420px; margin: 30px auto;">
+    <h3>Вход в систему</h3>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="message">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      <label>Имя пользователя</label>
+      <input type="text" name="username" required>
+
+      <label>Пароль</label>
+      <input type="password" name="password" required>
+
+      <button class="btn" type="submit">Войти</button>
+    </form>
+    <p class="small-muted" style="margin-top:10px;">Отзывы доступны без входа. Доступ к аналитике — только для администратора.</p>
+  </div>
+</div>
+</body>
+</html>

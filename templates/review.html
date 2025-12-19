@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзыв – FitLife</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>FitLife</h1>
+    <p class="small-muted">Быстрый отзыв о приложении</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>Оставьте отзыв</h3>
+
+        <form method="post" id="reviewForm">
+            <label>Оценка приложения (1–5):</label>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput" required>
+
+            <label>Комментарий:</label>
+            <textarea name="comment" rows="5" placeholder="Расскажите кратко, что понравилось или что нужно исправить..."></textarea>
+
+            <button class="btn" type="submit">Отправить отзыв</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // звёздный рейтинг
+    const stars = document.querySelectorAll('#starRating .star');
+    const ratingInput = document.getElementById('ratingInput');
+
+    function setStars(value) {
+        stars.forEach(s => {
+            const v = parseInt(s.getAttribute('data-value'));
+            s.classList.toggle('filled', v <= value);
+        });
+        ratingInput.value = value;
+    }
+
+    stars.forEach(s => {
+        s.addEventListener('click', () => {
+            const v = parseInt(s.getAttribute('data-value'));
+            setStars(v);
+        });
+        s.addEventListener('mouseover', () => {
+            const v = parseInt(s.getAttribute('data-value'));
+            setStars(v);
+        });
+        s.addEventListener('mouseout', () => {
+            // сохраняем текущий выбранный
+            const cur = parseInt(ratingInput.value) || 0;
+            setStars(cur);
+        });
+    });
+
+    // инициализация (если нет значения)
+    setStars(0);
+</script>
+
+</body>
+</html>
